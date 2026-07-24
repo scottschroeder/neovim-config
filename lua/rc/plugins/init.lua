@@ -18,7 +18,7 @@ return {
   },
   { "stevearc/dressing.nvim" }, -- appearance of the vim.ui.select & vim.ui.input modals
   {
-    "norcalli/nvim-colorizer.lua",
+    "catgoose/nvim-colorizer.lua",
     config = function()
       require("colorizer").setup({})
     end,

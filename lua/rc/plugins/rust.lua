@@ -1,6 +1,5 @@
 return {
   "mrcjkb/rustaceanvim",
-  version = "^4", -- Recommended
   lazy = false, -- This plugin is already lazy
   config = function()
     local buf_map = require("rc.utils.map").buf_map
@@ -66,7 +65,10 @@ return {
             procMacro = {
               enable = true,
             },
-            checkOnSave = {
+            -- rust-analyzer schema: checkOnSave is a boolean; the command that runs
+            -- on save is configured under `check` (nested checkOnSave.command is rejected).
+            checkOnSave = true,
+            check = {
               command = "clippy",
             },
           },
