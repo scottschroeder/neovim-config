@@ -15,7 +15,7 @@ local download_lazy = function()
 end
 
 local has_lazy = function()
-  return vim.loop.fs_stat(lazypath)
+  return vim.uv.fs_stat(lazypath)
 end
 
 local setup_lazy = function()

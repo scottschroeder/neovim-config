@@ -62,7 +62,7 @@ return {
       local is_copilot_enabled = function()
         local filepath = vim.api.nvim_buf_get_name(0)
         local filename = vim.fs.basename(filepath)
-        local filetype = string.lower(vim.api.nvim_buf_get_option(0, "filetype"))
+        local filetype = string.lower(vim.api.nvim_get_option_value("filetype", { buf = 0 }))
 
         local enabled = copilot_rules(filepath, filename, filetype)
 

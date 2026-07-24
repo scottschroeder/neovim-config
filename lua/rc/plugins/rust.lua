@@ -19,7 +19,7 @@ return {
 
           local function remove_unused_imports()
             -- Create a range covering the entire file
-            local params = vim.lsp.util.make_range_params()
+            local params = vim.lsp.util.make_range_params(0, client.offset_encoding)
             params.context = { only = { "source.removeUnusedImports" } }
 
             -- Request code actions synchronously
@@ -29,10 +29,10 @@ return {
             end
 
             -- Apply the first matching "removeUnusedImports" action we find
-            for client_id, res in pairs(responses) do
+            for _, res in pairs(responses) do
               for _, action in pairs(res.result or {}) do
                 if action.edit then
-                  vim.lsp.util.apply_workspace_edit(action.edit, client_id)
+                  vim.lsp.util.apply_workspace_edit(action.edit, client.offset_encoding)
                 end
                 if action.command then
                   vim.lsp.buf.execute_command(action.command)

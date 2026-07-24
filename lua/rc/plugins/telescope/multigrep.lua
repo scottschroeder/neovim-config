@@ -88,10 +88,13 @@ live_multigrep = function(opts)
         table.insert(args, parsed.pattern)
       end
 
-      return vim.tbl_flatten({
-        args,
-        { "--color=never", "--no-heading", "--with-filename", "--line-number", "--column", "--smart-case" },
-      })
+      return vim
+        .iter({
+          args,
+          { "--color=never", "--no-heading", "--with-filename", "--line-number", "--column", "--smart-case" },
+        })
+        :flatten()
+        :totable()
     end,
     cwd = opts.cwd,
     entry_maker = filtered_entry_maker,

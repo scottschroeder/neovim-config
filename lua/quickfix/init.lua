@@ -39,12 +39,12 @@ local get_diagnostics = function(opts)
     })
     for k, c in pairs(buf_clients) do
       if c["name"] ~= "copilot" then
-        opts.namespace = vim.lsp.diagnostic.get_namespace(k)
+        opts.namespace = vim.diagnostic.get_namespace(k)
         break
       end
     end
   else
-    opts.namespace = vim.lsp.diagnostic.get_namespace(opts.client_id)
+    opts.namespace = vim.diagnostic.get_namespace(opts.client_id)
   end
 
   local workspace = vim.F.if_nil(opts.workspace, true)

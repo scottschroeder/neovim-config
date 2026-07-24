@@ -26,7 +26,8 @@ ENV LC_ALL en_US.UTF-8
 
 WORKDIR /
 
-RUN curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim.appimage
+RUN curl -LO https://github.com/neovim/neovim/releases/download/v0.12.4/nvim-linux-x86_64.appimage \
+  && mv nvim-linux-x86_64.appimage nvim.appimage
 RUN chmod u+x nvim.appimage
 RUN ./nvim.appimage --appimage-extract
 RUN ln -s /squashfs-root/AppRun /usr/bin/nvim

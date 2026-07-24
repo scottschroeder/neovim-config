@@ -50,7 +50,11 @@ local on_attach = function(client, bufnr)
     buf_set_keymap({ "n" }, "<Leader>=", vim.lsp.buf.format, "format file")
   end
   if client.server_capabilities.documentRangeFormattingProvider then
-    buf_set_keymap({ "v" }, "<Leader>=", vim.lsp.buf.range_formatting, "format highlighted range")
+    -- vim.lsp.buf.range_formatting was removed; vim.lsp.buf.format formats the
+    -- visual selection when invoked from visual mode.
+    buf_set_keymap({ "v" }, "<Leader>=", function()
+      vim.lsp.buf.format({ async = true })
+    end, "format highlighted range")
   end
 end
 

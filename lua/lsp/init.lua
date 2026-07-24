@@ -31,8 +31,7 @@ map("n", "<leader>lL", function()
   end)
 end, { desc = "Change LSP Log Level" })
 
--- severity_sort means that errors are reported before warnings and hints
-vim.lsp.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(vim.lsp.diagnostic.on_publish_diagnostics, {
+vim.diagnostic.config({
   severity_sort = true,
 })
 
