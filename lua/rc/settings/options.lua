@@ -43,7 +43,7 @@ opt("w", "spell", true)
 opt("w", "foldmethod", "manual")
 opt("w", "foldcolumn", "0")
 opt("w", "foldlevel", 99)
-opt("w", "foldexpr", "nvim_treesitter#foldexpr()")
+opt("w", "foldexpr", "v:lua.vim.treesitter.foldexpr()")
 
 vim.cmd("syntax enable")
 vim.cmd("syntax on")
