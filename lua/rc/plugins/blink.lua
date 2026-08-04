@@ -34,7 +34,7 @@ return {
       keymap = {
         preset = "default",
         ["<C-k>"] = { "snippet_forward", "fallback" },
-        ["<C-j"] = { "snippet_backward", "fallback" },
+        ["<C-j>"] = { "snippet_backward", "fallback" },
       },
 
       appearance = {
