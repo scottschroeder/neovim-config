@@ -57,9 +57,6 @@ Ideas: https://neovimcraft.com/
 #### Rust
 - way to run cargo test for only this test/module
 - don't show clippy errors as error diagnostics?
-
-#### Markdown
-- tables
 #### Org
 - orgmode https://github.com/kristijanhusak/orgmode.nvim
 

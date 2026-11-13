@@ -23,8 +23,8 @@ map({ "n", "v" }, "<Leader>y", '"+y', { desc = "Yank to Clipboard" })
 map({ "n", "v" }, "<Leader>/", ':let @/ = ""<CR>', { silent = true, desc = "Clear Search" })
 map("n", "<F4>", ":checktime<CR>", { desc = "Check file changed on disk" })
 
-map_prefix("<leader>g", "Git Helpers")
-
+map_prefix("<leader>d", "Diff Helpers")
+map_prefix("<leader>m", "Markdown")
 map_prefix("<leader>t", "Tabs")
 map("n", "<leader>ta", ":$tabnew<CR>", { noremap = true, desc = "New Tab" })
 map("n", "<leader>tc", ":tabclose<CR>", { noremap = true, desc = "Close Tab" })

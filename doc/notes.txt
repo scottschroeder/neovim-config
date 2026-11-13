@@ -8,8 +8,8 @@ CONTENTS                                                        *notes.contents*
 
   1. Spelling ................................ |notes.spelling|
   2. Diffs & Conflicts ....................... |notes.diffs|
-  3. Icons ................................... |notes.icons|
-
+  3. Markdown ............................... |notes.markdown|
+  4. Icons ................................... |notes.icons|
 ================================================================================
 SPELLING                                                        *notes.spelling*
 
@@ -96,5 +96,23 @@ Useful icons for reference:
  python
  rust
  lua
+
+================================================================================
+MARKDOWN                                                        *notes.markdown*
+
+  Toggle in-buffer rendering ........... `<leader>mt`
+  Toggle browser preview ................ `<leader>mp`
+
+In-buffer rendering (render-markdown.nvim) draws tables, headings, callouts,
+and checkboxes. Raw text is shown in insert mode and on the cursor line, so
+editing always happens on the plain source.
+
+Browser preview (markdown-preview.nvim) renders mermaid diagrams, images, and
+tables, and live-updates while editing. Inline terminal image rendering is not
+possible under tmux, so images are browser-only.
+
+Per-buffer variants: >
+    :RenderMarkdown buf_toggle
+<
 
 vim:tw=78:ts=8:ft=help:norl:
