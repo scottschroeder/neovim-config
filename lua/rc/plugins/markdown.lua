@@ -39,5 +39,45 @@ return {
         desc = "Toggle markdown browser preview",
       },
     },
+  -- The plugin bundles mermaid 10.2.3, which cannot render markdown-string
+  -- node labels (clickable links fail with "Unsupported markdown: link").
+  -- config() re-swaps the bundled file to a pinned mermaid 11 whenever the
+  -- plugin (re)installs or updates revert it, so the fix survives :Lazy
+  -- update without manual steps. The plugin only calls
+  -- mermaid.initialize/parse/init, all present in 11.
+  config = function()
+    local version = "11.17.2"
+    local path = table.concat({
+      vim.fn.stdpath("data"),
+      "lazy",
+      "markdown-preview.nvim",
+      "app",
+      "_static",
+      "mermaid.min.js",
+    }, "/")
+    local file = io.open(path, "r")
+    if file then
+      local content = file:read("*a")
+      file:close()
+      if content:find('"' .. version .. '"', 1, true) then
+        return
+      end
+    end
+    vim.notify("markdown-preview: fetching mermaid " .. version)
+    vim.system({
+      "curl",
+      "-sL",
+      "-o",
+      path,
+      ("https://cdn.jsdelivr.net/npm/mermaid@%s/dist/mermaid.min.js"):format(version),
+    }, {}, function(res)
+      local msg = res.code == 0
+          and ("markdown-preview: mermaid %s installed; hard-reload the preview tab"):format(version)
+        or ("markdown-preview: mermaid fetch failed (%s)"):format(res.stderr or ("exit " .. res.code))
+      vim.schedule(function()
+        vim.notify(msg, res.code == 0 and vim.log.levels.INFO or vim.log.levels.WARN)
+      end)
+    end)
+  end,
   },
 }

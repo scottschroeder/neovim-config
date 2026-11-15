@@ -113,14 +113,14 @@ possible under tmux, so images are browser-only.
 
 The plugin's bundled mermaid is 10.2.3, which cannot render markdown-string
 labels (clickable links in node text fail with "Unsupported markdown:
-link"). app/_static/mermaid.min.js is swapped to mermaid 11 (IIFE dist,
-jsdelivr) for link support; a plugin update reverts it, so re-swap after
-:Lazy update markdown-preview.nvim:
-    curl -sL -o ~/.local/share/nvim/lazy/markdown-preview.nvim/app/_static/mermaid.min.js \
-      https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js
-The plugin only calls mermaid.initialize/parse/init, all still present in
-11 (init is deprecated but functional). Restart with :MarkdownPreviewStop
-and a hard browser reload after swapping.
+link"). `lua/rc/plugins/markdown.lua` pins mermaid 11 (IIFE dist, jsdelivr)
+and its config function re-swaps app/_static/mermaid.min.js automatically
+whenever a plugin install/update reverts it, fetching asynchronously when a
+markdown file is opened. The plugin only calls
+mermaid.initialize/parse/init, all still present in 11 (init is deprecated
+but functional). To change mermaid versions, edit the pin in the spec.
+After a swap, restart with :MarkdownPreviewStop and hard-reload the
+browser tab.
 
 Per-buffer variants: >
     :RenderMarkdown buf_toggle
