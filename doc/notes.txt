@@ -122,6 +122,12 @@ but functional). To change mermaid versions, edit the pin in the spec.
 After a swap, restart with :MarkdownPreviewStop and hard-reload the
 browser tab.
 
+Mermaid caveat: no version renders markdown links inside node labels —
+`[text](url)` in a label shows as literal text (with a console warning in
+11, an error in 10.2.3). For clickable nodes, use `click <node> href
+"<url>" "<tooltip>"` directives; they work under the default
+securityLevel strict and are ignored by static renderers.
+
 Per-buffer variants: >
     :RenderMarkdown buf_toggle
 <
