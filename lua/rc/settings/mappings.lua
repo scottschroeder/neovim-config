@@ -25,6 +25,25 @@ map("n", "<F4>", ":checktime<CR>", { desc = "Check file changed on disk" })
 
 map_prefix("<leader>d", "Diff Helpers")
 map_prefix("<leader>m", "Markdown")
+-- <leader>m itself is filetype-conditional, attached per buffer:
+--   no filetype (scratch, notes) -> claim the buffer for markdown. The
+--     buffer-local map is nowait so it fires immediately instead of
+--     waiting on the group's <leader>mt/<leader>mp children.
+--   any filetype -> no <leader>m map exists, so the key opens the Markdown
+--     submenu (<leader>mt render, <leader>mp preview) instead.
+local mark = vim.api.nvim_create_augroup("MarkdownLeaderM", { clear = true })
+vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter", "FileType" }, {
+  group = mark,
+  callback = function(args)
+    pcall(vim.keymap.del, "n", "<leader>m", { buffer = args.buf })
+    local bo = vim.bo[args.buf]
+    if bo.filetype == "" and (bo.buftype == "" or bo.buftype == "nofile") then
+      vim.keymap.set("n", "<leader>m", function()
+        vim.bo.filetype = "markdown"
+      end, { buffer = args.buf, nowait = true, desc = "Set filetype to Markdown" })
+    end
+  end,
+})
 map_prefix("<leader>t", "Tabs")
 map("n", "<leader>ta", ":$tabnew<CR>", { noremap = true, desc = "New Tab" })
 map("n", "<leader>tc", ":tabclose<CR>", { noremap = true, desc = "Close Tab" })
