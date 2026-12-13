@@ -45,6 +45,14 @@ opt("w", "foldcolumn", "0")
 opt("w", "foldlevel", 99)
 opt("w", "foldexpr", "v:lua.vim.treesitter.foldexpr()")
 
+-- JSON folds structurally via the treesitter foldexpr set above
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "json",
+  callback = function()
+    vim.opt_local.foldmethod = "expr"
+  end,
+})
+
 vim.cmd("syntax enable")
 vim.cmd("syntax on")
 vim.cmd("filetype on")
